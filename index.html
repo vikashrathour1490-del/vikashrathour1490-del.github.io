@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikash Rathour (byvikash.me) &mdash; Creator of MoodShift &amp; Indie Student Developer</title>
+  <meta name="description" content="Official website of Vikash Rathour (20, B.Sc. student from Bareilly) — Creator of MoodShift (Live Android App) and upcoming builds: RuleShift, Workspace Shield &amp; AI (Chrome Extension), and UniPerks India." />
+  <meta name="author" content="Vikash Rathour" />
+  <link rel="canonical" href="https://byvikash.me/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://byvikash.me/" />
+  <meta property="og:title" content="Vikash Rathour — Creator of MoodShift | byvikash.me" />
+  <meta property="og:description" content="20-year-old student developer from Bareilly building MoodShift (Live on Google Play) and upcoming offline-first apps &amp; games." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Living Scroll-Driven Sky Backdrop: Daylight -> Golden Sunset -> Calm Night -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-celestial">
+      <div class="sun-disc"></div>
+      <div class="moon-disc"></div>
+    </div>
+    <div class="sky-stars"></div>
+    <div class="sky-horizon"></div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="byvikash.me Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">byvikash.me</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#showcase">3D Projects</a>
+        <a href="#book-section">Interactive Book</a>
+        <a href="#roadmap">Live &amp; Upcoming</a>
+        <a href="#about">About Me</a>
+        <a href="#idea-box">Send Idea</a>
+      </nav>
+
+      <div class="phase-indicator" role="status" aria-live="polite" title="Scroll down to shift from Day to Sunset to Night">
+        <span class="phase-dot"></span>
+        <span class="phase-label" id="phaseLabel">Daylight</span>
+        <span class="phase-pct" id="phasePct">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         SECTION 1 (DAYLIGHT): HERO + 3D PRODUCT SHOWCASE
+         ========================================================= -->
+    <section class="section hero-section" id="showcase" aria-label="Hero and 3D Product Showcase">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">20-Year-Old Student Builder &middot; Bareilly, India &middot; @vikashbuilds_app</p>
+          <h1 class="display-title">
+            Hi, I&rsquo;m <em>Vikash Rathour</em>.<br />
+            Building useful apps, games &amp; Chrome extensions.
+          </h1>
+          <p class="hero-lead">
+            I&rsquo;m a 20-year-old B.Sc. student at <strong>Maharaja Agrasen Mahavidyalaya, Bareilly</strong>.
+            My first flagship Android app <strong>MoodShift</strong> is <strong>LIVE on Google Play</strong> &mdash;
+            and my upcoming builds include <strong>RuleShift</strong> (offline math puzzle game),
+            <strong>Workspace Shield &amp; AI</strong> (a browser Chrome Extension), and
+            <strong>UniPerks India</strong> (student ID offers app).
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.vikash.moodshift" target="_blank" rel="noopener noreferrer">
+              Download MoodShift (Live)
+            </a>
+            <a class="btn-secondary" href="#book-section">Open Project Book</a>
+            <a class="btn-secondary" href="https://www.instagram.com/vikashbuilds_app/" target="_blank" rel="noopener noreferrer">
+              Instagram @vikashbuilds_app &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Showcase + Live Inspector -->
+        <div class="stage-grid">
+          <div class="stage-card card">
+            <div class="stage-topbar">
+              <div class="stage-title-group">
+                <span class="mono-tag">3D PRODUCT STAGE &middot; SUPPORTS CUSTOM .GLB MODELS</span>
+                <span class="stage-hint">Drag to rotate 360&deg; &middot; Click any 3D device/model to inspect</span>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="resetCameraBtn">Reset 3D View</button>
+            </div>
+
+            <div class="canvas-wrap" id="artifactCanvasWrap">
+              <canvas id="artifactCanvas" aria-label="Interactive 3D showcase of Vikash's 1 live app and 3 upcoming projects"></canvas>
+              <div class="canvas-fallback" id="canvasFallback" hidden>
+                <p class="mono-tag">3D PREVIEW</p>
+                <div class="fallback-orb"></div>
+                <p class="subtitle">Select any project tab below to explore its full interactive book.</p>
+              </div>
+            </div>
+
+            <div class="artifact-pills" role="tablist" aria-label="Select 3D project">
+              <button type="button" class="artifact-pill is-active" role="tab" aria-selected="true" data-artifact="moodshift">
+                <span class="live-dot" aria-hidden="true"></span> MoodShift (Live)
+              </button>
+              <button type="button" class="artifact-pill" role="tab" aria-selected="false" data-artifact="ruleshift">
+                <span class="pill-index">SOON</span> RuleShift
+              </button>
+              <button type="button" class="artifact-pill" role="tab" aria-selected="false" data-artifact="extension">
+                <span class="pill-index">EXT</span> Workspace Shield &amp; AI
+              </button>
+              <button type="button" class="artifact-pill" role="tab" aria-selected="false" data-artifact="student">
+                <span class="pill-index">SOON</span> UniPerks India
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected 3D Project Inspector -->
+          <aside class="inspector-card card" id="artifactInspector" aria-live="polite">
+            <div class="inspector-header">
+              <span class="mono-tag" id="inspectorCategory">ANDROID APP &middot; FLAGSHIP</span>
+              <span class="status-pill status-live" id="inspectorStatus">LIVE NOW</span>
+            </div>
+
+            <div>
+              <h2 class="inspector-title" id="inspectorTitle">MoodShift</h2>
+              <p class="inspector-summary" id="inspectorSummary"></p>
+            </div>
+
+            <div class="inspector-meta">
+              <div class="meta-row">
+                <span class="meta-label">Release Status</span>
+                <span class="meta-value" id="inspectorRelease">Live on Google Play</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Mode</span>
+                <span class="meta-value" id="inspectorArch">100% Offline &middot; App Lock</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Key Highlight</span>
+                <span class="meta-value" id="inspectorHighlight">Mood Tracker + 4 Calm Tools</span>
+              </div>
+            </div>
+
+            <div class="inspector-actions">
+              <a class="btn-primary btn-block" id="inspectorPrimaryCta" href="https://play.google.com/store/apps/details?id=com.vikash.moodshift" target="_blank" rel="noopener noreferrer">
+                Try MoodShift on Google Play
+              </a>
+              <button type="button" class="btn-secondary btn-block" id="inspectorOpenBookBtn">
+                Read This Project&rsquo;s Book &darr;
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 (GOLDEN SUNSET): REAL 3D PAGE-TURNING PROJECT BOOK
+         ========================================================= -->
+    <section class="section book-section" id="book-section" aria-label="Interactive Project Story Book">
+      <div class="container">
+        <!-- Project Book Switcher -->
+        <div class="book-project-switcher" role="tablist" aria-label="Choose a Project Book">
+          <button type="button" class="book-switch-btn is-active" data-book="moodshift" role="tab" aria-selected="true">
+            <span class="badge-mini badge-live">LIVE</span> MoodShift
+          </button>
+          <button type="button" class="book-switch-btn" data-book="ruleshift" role="tab" aria-selected="false">
+            <span class="badge-mini">UPCOMING</span> RuleShift (Math Game)
+          </button>
+          <button type="button" class="book-switch-btn" data-book="extension" role="tab" aria-selected="false">
+            <span class="badge-mini">CHROME EXT</span> Workspace Shield &amp; AI
+          </button>
+          <button type="button" class="book-switch-btn" data-book="student" role="tab" aria-selected="false">
+            <span class="badge-mini">UPCOMING</span> UniPerks India
+          </button>
+        </div>
+
+        <!-- Dynamic Book Header RIGHT ABOVE THE BOOK (As requested!) -->
+        <div class="book-above-header" id="bookAboveHeader">
+          <div class="book-badges-row" id="bookTopBadges"></div>
+          <h2 class="book-main-title" id="bookMainTitle">About MoodShift</h2>
+          <p class="book-main-tagline" id="bookMainTagline">
+            Calm your overthinking mind in 2 minutes &mdash; comes with Built-in App Lock, runs 100% offline &amp; locally.
+          </p>
+
+          <!-- Chapter Quick Jump Pills -->
+          <div class="chapter-pills">
+            <button type="button" class="chapter-pill is-active" id="chapBtn0" data-spread="0">
+              Chapter 1: What It Is &amp; Live Demo
+            </button>
+            <button type="button" class="chapter-pill" id="chapBtn1" data-spread="1">
+              Chapter 2: Why I Made This (My Story)
+            </button>
+          </div>
+        </div>
+
+        <!-- REAL 3D HARDCOVER OPEN BOOK WITH HINGED TURNING LEAF -->
+        <div class="hardcover-stage">
+          <div class="hardcover-book" id="hardcoverBook">
+            <!-- Left Static Page -->
+            <div class="paper-page paper-left" id="bookLeftPage"></div>
+
+            <!-- Center Spine Shadow & Binding -->
+            <div class="paper-spine" aria-hidden="true"></div>
+
+            <!-- Right Static Page (Interactive App Demo on Ch.1 / Comparison on Ch.2) -->
+            <div class="paper-page paper-right" id="bookRightPage"></div>
+
+            <!-- 3D Physical Turning Leaf Overlay (Animates 0deg -> -180deg across spine) -->
+            <div class="turning-leaf" id="turningLeaf" aria-hidden="true">
+              <div class="leaf-face leaf-front" id="leafFront"></div>
+              <div class="leaf-face leaf-back" id="leafBack"></div>
+            </div>
+          </div>
+
+          <!-- Page Turn Bar + "Try in App" CTA Right Below Book -->
+          <div class="book-bottom-bar">
+            <div class="turn-controls">
+              <button type="button" class="btn-secondary" id="bookPrevBtn">
+                &larr; Previous Page
+              </button>
+              <span class="mono-tag" id="bookSpreadIndicator">CHAPTER 1 OF 2 &middot; PAGES 1&ndash;2</span>
+              <button type="button" class="btn-turn-highlight" id="bookNextBtn">
+                Turn Page (Why I Made This) &rarr;
+              </button>
+            </div>
+
+            <div class="book-cta-wrap">
+              <a class="btn-primary btn-try-app" id="bookBottomCta" href="https://play.google.com/store/apps/details?id=com.vikash.moodshift" target="_blank" rel="noopener noreferrer">
+                Try in App &mdash; Free on Google Play
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 (SUNSET -> NIGHT): LIVE vs UPCOMING ROADMAP
+         ========================================================= -->
+    <section class="section roadmap-section" id="roadmap" aria-label="Live and Upcoming Projects Overview">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Release Status &middot; 100% Honest Roadmap</p>
+          <h2 class="section-title">1 App <em>Live Now</em>. 3 Upcoming <em>Projects</em>.</h2>
+          <p class="section-subtitle">
+            1 live Android app on Google Play, plus 1 offline puzzle game, 1 desktop Chrome Extension, and 1 student perks app coming soon.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <!-- 01. LIVE: MoodShift -->
+          <article class="card card-focal project-card">
+            <div class="project-card-top">
+              <span class="status-pill status-live">LIVE ON GOOGLE PLAY</span>
+              <span class="mono-note">Android App</span>
+            </div>
+            <h3 class="card-heading">MoodShift</h3>
+            <p class="subtitle">
+              100% free &amp; offline mood tracker + instant calm app with Built-in App Lock, 30-day local history, Guided Breathing, Calm Music, Grounding Tips, and Mini Games.
+            </p>
+            <div class="project-card-footer">
+              <a class="text-link" href="https://play.google.com/store/apps/details?id=com.vikash.moodshift" target="_blank" rel="noopener noreferrer">Download App &nearr;</a>
+              <button type="button" class="text-link" data-open-book="moodshift">Open Book &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 02. UPCOMING: RuleShift -->
+          <article class="card project-card">
+            <div class="project-card-top">
+              <span class="status-pill">UPCOMING</span>
+              <span class="mono-note">Offline Game</span>
+            </div>
+            <h3 class="card-heading">RuleShift</h3>
+            <p class="subtitle">
+              An offline math puzzle game featuring 12 distinct types of math &amp; logic puzzles where rules dynamically shift &mdash; zero internet needed.
+            </p>
+            <div class="project-card-footer">
+              <button type="button" class="text-link" data-open-book="ruleshift">Open RuleShift Book &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 03. UPCOMING CHROME EXTENSION: Workspace Shield & AI -->
+          <article class="card project-card">
+            <div class="project-card-top">
+              <span class="status-pill">UPCOMING</span>
+              <span class="mono-note">Chrome Extension</span>
+            </div>
+            <h3 class="card-heading">Workspace Shield &amp; AI</h3>
+            <p class="subtitle">
+              A Google Chrome Browser Extension (not a mobile app) featuring smart privacy blur, 4-digit PIN tab lock, offline Gmail-to-Excel extractor, and AI reply assistant.
+            </p>
+            <div class="project-card-footer">
+              <button type="button" class="text-link" data-open-book="extension">Open Extension Book &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 04. UPCOMING: UniPerks India -->
+          <article class="card project-card">
+            <div class="project-card-top">
+              <span class="status-pill">UPCOMING</span>
+              <span class="mono-note">Student App</span>
+            </div>
+            <h3 class="card-heading">UniPerks India</h3>
+            <p class="subtitle">
+              Student perks app (<code>uniperks-india</code>) showing every college student all active national &amp; global offers, scholarships, and tools unlocked by their Student ID card.
+            </p>
+            <div class="project-card-footer">
+              <button type="button" class="text-link" data-open-book="student">Open UniPerks Book &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 (CALM NIGHT): ABOUT VIKASH (20, B.Sc., Bareilly)
+         ========================================================= -->
+    <section class="section about-section" id="about" aria-label="About Vikash Rathour">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">About Me &middot; Student &amp; Indie Developer</p>
+          <h2 class="section-title">20 Years Old. Studying in <em>Bareilly</em>. Building for Real People.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-story">
+            <span class="mono-tag">MY STORY</span>
+            <h3 class="card-heading-lg">Vikash Rathour</h3>
+            <p class="body-copy">
+              I&rsquo;m <strong>20 years old</strong> and live in <strong>Bareilly, Uttar Pradesh</strong>, where I am currently pursuing my
+              <strong>B.Sc. (Bachelor of Science)</strong> at <strong>Maharaja Agrasen Mahavidyalaya, Bareilly</strong>.
+            </p>
+            <p class="body-copy">
+              Alongside my college studies, I design and build independent apps, games, and browser tools that solve real everyday problems without invading user privacy or locking basic help behind expensive subscriptions.
+            </p>
+            <p class="body-copy">
+              <strong>MoodShift</strong> is my first live Android app on Google Play, born out of my own late-night overthinking struggles &mdash; and I&rsquo;m now actively building <strong>RuleShift</strong> (12-mode offline math game), <strong>Workspace Shield &amp; AI</strong> (a browser Chrome Extension, not an app), and <strong>UniPerks India</strong> (<code>uniperks-india</code> student ID perks app).
+            </p>
+
+            <div class="about-quick-links">
+              <a class="btn-secondary btn-sm" href="https://www.instagram.com/vikashbuilds_app/" target="_blank" rel="noopener noreferrer">
+                Follow @vikashbuilds_app on Instagram &nearr;
+              </a>
+            </div>
+          </div>
+
+          <div class="card profile-facts-card">
+            <span class="mono-tag">QUICK PROFILE</span>
+            <div class="facts-ledger">
+              <div class="fact-row">
+                <span class="fact-label">Name</span>
+                <span class="fact-val">Vikash Rathour</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">Age</span>
+                <span class="fact-val">20 Years Old</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">City</span>
+                <span class="fact-val">Bareilly, Uttar Pradesh, India</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">College</span>
+                <span class="fact-val">Maharaja Agrasen Mahavidyalaya</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">Degree</span>
+                <span class="fact-val">B.Sc. (Undergraduate Student)</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">Instagram</span>
+                <a class="fact-link" href="https://www.instagram.com/vikashbuilds_app/" target="_blank" rel="noopener noreferrer">@vikashbuilds_app &nearr;</a>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">Team / Idea Email</span>
+                <a class="fact-link" href="mailto:appissue.team@gmail.com">appissue.team@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 (CALM NIGHT): SHARE IDEA / WORK TOGETHER -> GMAIL
+         ========================================================= -->
+    <section class="section contact-section" id="idea-box" aria-label="Share a Unique Idea or Work Together">
+      <div class="container">
+        <div class="idea-layout">
+          <div class="idea-intro">
+            <p class="eyebrow">Collaborate &amp; Connect</p>
+            <h2 class="section-title">Have a <em>Unique Idea</em> or Want to Work Together?</h2>
+            <p class="body-copy">
+              I&rsquo;m just 20 and always excited to build bold, helpful products. Whether you have a unique app/game idea, feedback on MoodShift, or want to team up and build something together &mdash; fill out this box and send it straight to my Gmail.
+            </p>
+
+            <div class="card direct-channels-card">
+              <div class="channel-row">
+                <span class="mono-tag">DIRECT GMAIL</span>
+                <div class="channel-val-row">
+                  <a class="channel-link" href="mailto:appissue.team@gmail.com">appissue.team@gmail.com</a>
+                  <button type="button" class="btn-secondary btn-sm" id="copyEmailBtn">Copy</button>
+                </div>
+              </div>
+              <div class="channel-row">
+                <span class="mono-tag">INSTAGRAM</span>
+                <div class="channel-val-row">
+                  <a class="channel-link" href="https://www.instagram.com/vikashbuilds_app/" target="_blank" rel="noopener noreferrer">@vikashbuilds_app &nearr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct-to-Gmail Idea & Collaboration Form Box -->
+          <div class="card card-focal idea-form-card">
+            <div class="focal-header">
+              <div>
+                <span class="mono-tag">DIRECT TO APPISSUE.TEAM@GMAIL.COM</span>
+                <h3 class="card-heading">Send Your Idea or Message</h3>
+              </div>
+            </div>
+
+            <form id="ideaForm" class="idea-form" novalidate>
+              <!-- Anti-spam honeypot -->
+              <input type="text" name="_honey" id="ideaHoney" tabindex="-1" autocomplete="off" hidden />
+
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="senderName">Your Name *</label>
+                  <input type="text" id="senderName" name="name" placeholder="e.g., Aman Sharma" required maxlength="80" />
+                </div>
+                <div class="field-group">
+                  <label for="senderCity">Your City *</label>
+                  <input type="text" id="senderCity" name="city" placeholder="e.g., Bareilly / Delhi" required maxlength="80" />
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="senderWork">Your Work / What You Do *</label>
+                  <input type="text" id="senderWork" name="work" placeholder="e.g., B.Sc. Student / Designer / Dev" required maxlength="100" />
+                </div>
+                <div class="field-group">
+                  <label for="senderEmail">Your Email (Optional, for reply)</label>
+                  <input type="email" id="senderEmail" name="email" placeholder="you@example.com" maxlength="120" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="senderMessage">Your Unique Idea or Message *</label>
+                <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me your unique idea, how we can work together, or your feedback..." required maxlength="2000"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary btn-block" id="ideaSubmitBtn">
+                  Send Straight to My Gmail
+                </button>
+                <button type="button" class="btn-secondary btn-block" id="openGmailComposeBtn">
+                  Or Open Directly in Gmail App / Web &nearr;
+                </button>
+              </div>
+
+              <p class="form-status" id="ideaFormStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="yearSpan">2026</span> Vikash Rathour &middot; Bareilly, India &middot; <strong>byvikash.me</strong></span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/vikashbuilds_app/" target="_blank" rel="noopener noreferrer">Instagram (@vikashbuilds_app)</a>
+        <span>&middot;</span>
+        <a href="mailto:appissue.team@gmail.com">appissue.team@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./scene3d.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
